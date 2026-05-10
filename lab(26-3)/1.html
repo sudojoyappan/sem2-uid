@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <script>
+            
+            function validate(){
+                if(document.myform.Name.value=="")
+                alert("You have left name field blank")
+                
+                var emailID=document.myform.email.value;
+                atpos=emailID.indexOf("@");
+                dotpos=emailID.lastIndexOf(".");
+                if(atpos<1||((dotpos-atpos)<2)){
+                    alert("Please enter the correct email ID.");
+                }
+                
+                var x;
+                x=document.getElementById("Password");
+                var flag1=true;
+                var flag2;
+                var flag3;
+                var c;
+                for(var i:x){
+                    if(!isNaN(i)){
+                        flag1=true
+                        break;
+                    }
+                    c+=1;
+                    
+                }
+                if(c>7){
+                    flag3=true;
+                }
+                if(("!"||"@"||"#"||"$"||"%"||"^"||"&"||"*")in x){
+                        flag2=true;
+                    }
+                if(not(flag1&&flag2&&flag3)){
+                    alert("Please enter at least one number,one special character and at least 8 characters");
+                }
+
+
+                
+                if(document.myform.Date.value);
+            }
+        </script>
+    </head>
+    <body>
+        <form onsubmit="validate()">
+            <input type="name" name="Name"  id="Name">
+            <input type="email" name="email" >
+            <input type="password" name="password" id="Password" >
+            <input type="date" name="Date">
+            <input type="submit" name="Submit" onclick="validate()">
+        </form>
+    </body>
+</html>

@@ -1,0 +1,19 @@
+<html>
+    <body>
+        <script type="text/javascript">
+            var count=0;
+            document.write("Starting Loop");
+            int[] list = new int(100);
+            list[0]=0;
+            list[1]=1;
+
+            for(int i=2;i<100;i++){
+                count=list[i-1]+list[i-2];
+                list[i]=count;
+                document.write(count);
+            }
+            document.write("Loop Stopped");
+
+        </script>
+    </body>
+</html>

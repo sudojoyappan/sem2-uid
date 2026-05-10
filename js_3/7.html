@@ -1,0 +1,18 @@
+<html>
+    <head>
+        <script type="text/javascript">
+            function OnFocusInput(input){
+                input.style.color="red";
+            } 
+            function OnBlurInput(input){
+                input.style.color="yellow";
+        }
+        </script>
+    </head>
+    <body>
+        When the following input field has the focus, its text color will be red.
+        Clock into the input field.
+        <br>
+        <input type="text" onfocus="OnFocusInput(this)" onblur="OnBlurInput(this)" value="Custom Input Field">
+    </body>
+</html>

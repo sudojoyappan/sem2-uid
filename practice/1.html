@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <style>
+            table{
+                
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            th,td{
+                padding: 20px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <table>
+            <tr>
+                <th>Header Column 1</th>
+                <th>Header COlumn 2</th>
+                <th>Header column 3</th>    
+                <th>Header column 4</th>
+            </tr>
+            <tr>
+                <td>Row 2 - Item 1<br><i>Some italicc text</i></td>
+                <td>Row 2 - Item 2<br><span style="color: skyblue;">Blue text</span></td>
+                <td>
+                    <table>
+                        <tr>
+                            <th style="background-color: skyblue;">Row 1 Header</th>
+                            <td><img src="cat.png"></td>
+
+                        </tr>
+                        <tr>
+                            <th style="background-color: skyblue;">Row 2 Header</th>
+                            <td><audio controls>
+                                <source src="audio.mpy" type="audio/mp3">
+                            </audio></td>
+
+                        </tr>
+                        <tr>
+                            <th style="background-color: skyblue;">Row 3 Header</th>
+                            <td><img src="img.jpg"></td>
+                        </tr>
+                    </table>
+                    
+                </td>
+                <td style="background-color: yellow;color: red;">Row 2 - Item 4<br><i>A second line</i></td>
+            </tr>
+            <tr>
+                <td colspan="2">Row 3:Nested table 2</td>
+                <td colspan="2">
+                    <table>
+                        <tr>
+                            <th style="background-color: skyblue;">Row 1 Header</th>
+                            <td><video controls width="300px">
+                                <source src="vid.mp4" type="video/mp4" width="100px">
+                            </video></td>
+
+                        </tr>
+                        <tr>
+                            <th>Row 2 Header</th>
+                            <td><img src="img.png"></td>
+                        </tr>
+                        
+                    </table>
+                </td>
+                
+            </tr>
+            <tr>
+                <td><u>Row 4 - Item 1</u></td>
+                <td><mark>Row 4 - Item 2</mark></td>
+                <td><b>Row 4 - Item 3</b></td>
+                <td>Custom Content</td>
+            </tr>
+            <tr>
+                <td colspan="4">Row 5 - Last row of the outer table</td>
+            </tr>
+        </table>
+    </body>
+</html>

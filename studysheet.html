@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23CSE113 — User Interface Design · Complete Study Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2b;
+    --border: #252a3a;
+    --accent: #5b8def;
+    --accent2: #e06caa;
+    --accent3: #4ecdc4;
+    --accent4: #f7b731;
+    --text: #e8eaf0;
+    --muted: #7a82a0;
+    --code-bg: #0a0c12;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1a3a 0%, #0d0f14 50%, #1a0d2e 100%);
+    padding: 60px 40px 50px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,141,239,0.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224,108,170,0.08) 0%, transparent 70%);
+    bottom: -150px; left: 200px;
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(91,141,239,0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #e8eaf0 0%, #5b8def 60%, #e06caa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin-bottom: 30px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .pill-blue  { color: var(--accent);  border-color: rgba(91,141,239,0.5);  background: rgba(91,141,239,0.08); }
+  .pill-pink  { color: var(--accent2); border-color: rgba(224,108,170,0.5); background: rgba(224,108,170,0.08); }
+  .pill-teal  { color: var(--accent3); border-color: rgba(78,205,196,0.5);  background: rgba(78,205,196,0.08); }
+  .pill-gold  { color: var(--accent4); border-color: rgba(247,183,49,0.5);  background: rgba(247,183,49,0.08); }
+
+  /* ── NAV ── */
+  .toc-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px 0;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .toc-btn:hover { color: var(--text); background: var(--surface2); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  /* ── SECTION HEADERS ── */
+  .section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(91,141,239,0.1);
+    border: 1px solid rgba(91,141,239,0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .section-head h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .accent-dot { color: var(--accent); }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(91,141,239,0.4); transform: translateY(-2px); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-icon {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .ci-blue  { background: rgba(91,141,239,0.15);  }
+  .ci-pink  { background: rgba(224,108,170,0.15); }
+  .ci-teal  { background: rgba(78,205,196,0.15);  }
+  .ci-gold  { background: rgba(247,183,49,0.15);  }
+  .ci-green { background: rgba(80,200,120,0.15);  }
+
+  .card p, .card li {
+    font-size: 13.5px;
+    color: #bcc4d8;
+    line-height: 1.6;
+  }
+  .card ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .card ul li::before { content: '▸ '; color: var(--accent); font-size: 11px; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .code-block pre {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #c9d1e8;
+    white-space: pre;
+  }
+  .code-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  /* syntax highlight */
+  .ht { color: #e06caa; } /* tag */
+  .ha { color: #f7b731; } /* attr */
+  .hv { color: #4ecdc4; } /* value */
+  .hc { color: #6b7a99; } /* comment */
+  .hk { color: #5b8def; } /* keyword */
+
+  /* ── TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .ref-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(37,42,58,0.6);
+    color: #bcc4d8;
+    vertical-align: top;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table code {
+    font-family: 'Space Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent3);
+    background: rgba(78,205,196,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── HIGHLIGHT CALLOUT ── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(91,141,239,0.06);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: #bcc4d8;
+  }
+  .callout.pink  { border-left-color: var(--accent2); background: rgba(224,108,170,0.06); }
+  .callout.teal  { border-left-color: var(--accent3); background: rgba(78,205,196,0.06); }
+  .callout.gold  { border-left-color: var(--accent4); background: rgba(247,183,49,0.06); }
+
+  /* ── TAG CHIPS ── */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11.5px;
+    background: rgba(91,141,239,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(91,141,239,0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .tag.t2 { background: rgba(78,205,196,0.1); color: var(--accent3); border-color: rgba(78,205,196,0.25); }
+  .tag.t3 { background: rgba(224,108,170,0.1); color: var(--accent2); border-color: rgba(224,108,170,0.25); }
+  .tag.t4 { background: rgba(247,183,49,0.1); color: var(--accent4); border-color: rgba(247,183,49,0.25); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+  /* ── INLINE CODE ── */
+  code {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent3);
+    background: rgba(78,205,196,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── PRINCIPLE GRID ── */
+  .principle {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(37,42,58,0.5);
+  }
+  .principle:last-child { border-bottom: none; }
+  .p-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(91,141,239,0.12);
+    border: 1px solid rgba(91,141,239,0.3);
+    padding: 3px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .p-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .p-content p { font-size: 13px; color: #9aa3be; }
+
+  /* ── WIDE FULL TABLE ── */
+  .full-table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 700px) {
+    .hero, .main { padding-left: 20px; padding-right: 20px; }
+    .toc-bar { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">23CSE113 · Even Sem 2025–26</div>
+    <h1>User Interface Design<br>Complete Study Sheet</h1>
+    <p class="hero-sub">Everything you need — Internet basics → HTML → Forms → Canvas/SVG → UI/UX principles, all in one place.</p>
+    <div class="pill-row">
+      <span class="pill pill-blue">Internet & WWW</span>
+      <span class="pill pill-teal">HTML5</span>
+      <span class="pill pill-pink">Forms</span>
+      <span class="pill pill-gold">Canvas &amp; SVG</span>
+      <span class="pill pill-blue">Frames &amp; iFrames</span>
+      <span class="pill pill-teal">UI/UX Concepts</span>
+      <span class="pill pill-pink">Design Principles</span>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a class="toc-btn" href="#s1">01 Internet</a>
+    <a class="toc-btn" href="#s2">02 HTML Basics</a>
+    <a class="toc-btn" href="#s3">03 Tags Reference</a>
+    <a class="toc-btn" href="#s4">04 Lists &amp; Tables</a>
+    <a class="toc-btn" href="#s5">05 Forms</a>
+    <a class="toc-btn" href="#s6">06 Frames &amp; iFrames</a>
+    <a class="toc-btn" href="#s7">07 Canvas &amp; SVG</a>
+    <a class="toc-btn" href="#s8">08 UI/UX Concepts</a>
+    <a class="toc-btn" href="#s9">09 Design Principles</a>
+    <a class="toc-btn" href="#s10">10 Quick Ref</a>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — INTERNET & WWW
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Internet &amp; World Wide Web<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🌐</span>Internet vs WWW</h3>
+        <ul>
+          <li><strong>Internet</strong> — physical global network of computers linked by wires, cables, and wireless connections. Nobody owns it.</li>
+          <li><strong>WWW</strong> — a <em>software layer</em> running on top of the Internet; a collection of hyperlinked documents accessed via browsers.</li>
+          <li>Email, FTP, etc. also use the Internet but are NOT the Web.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">📡</span>Key Protocols</h3>
+        <ul>
+          <li><strong>TCP/IP</strong> — the foundation; all internet traffic uses this.</li>
+          <li><strong>HTTP</strong> — HyperText Transfer Protocol; moves web pages.</li>
+          <li><strong>FTP</strong> — File Transfer Protocol; transfers files.</li>
+          <li><strong>SMTP/POP3/IMAP</strong> — Email protocols.</li>
+          <li><strong>DNS</strong> — Converts domain names → IP addresses.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">🖥️</span>Client–Server Model</h3>
+        <ul>
+          <li><strong>Client</strong> — web browser (Chrome, Firefox). Makes HTTP requests.</li>
+          <li><strong>Server</strong> — sends back HTML files &amp; resources in HTTP responses.</li>
+          <li>Browser uses DNS to resolve host name → IP, then establishes TCP connection.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-pink">🔗</span>URL Structure</h3>
+        <div class="code-block">
+          <pre><span class="ht">http</span><span class="hc">://</span><span class="hk">www.example.com</span><span class="hc">/</span><span class="ha">path</span><span class="hc">/</span><span class="hv">file.html</span>
+
+  Protocol   Domain name   Path   Filename</pre>
+        </div>
+        <ul>
+          <li>Protocol: http, https, ftp</li>
+          <li>Domain: resolves via DNS to an IP address</li>
+          <li>Path + filename locate exact resource on server</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-green">📍</span>IP &amp; DNS</h3>
+        <ul>
+          <li>IP address: 4 numbers 0–255 separated by dots → e.g. <code>106.29.242.17</code></li>
+          <li>4.2 billion possible IPv4 addresses (256⁴)</li>
+          <li>DNS maps human-readable domain names to IP addresses.</li>
+          <li>TLDs: <code>.com</code> <code>.org</code> <code>.edu</code> <code>.gov</code> <code>.in</code> etc.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🗂️</span>Markup Languages</h3>
+        <ul>
+          <li><strong>HTML</strong> — structure &amp; content</li>
+          <li><strong>CSS</strong> — presentation &amp; styling</li>
+          <li><strong>JS</strong> — behavior &amp; interactivity</li>
+          <li><strong>XML</strong> — data description &amp; exchange</li>
+          <li><strong>XHTML</strong> — HTML 4.0 reformulated as XML</li>
+          <li><strong>HTML5</strong> — current standard, adds canvas, video, etc.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <strong>W3C</strong> (World Wide Web Consortium) sets web standards. <strong>WAI</strong> (Web Accessibility Initiative) produces WCAG guidelines for accessibility.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — HTML BASICS
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>HTML Basics<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="callout">HTML = <strong>HyperText Markup Language</strong>. Uses <em>tags</em> to describe the <em>structure &amp; content</em> of a web page. Tags usually come in pairs: <code>&lt;tag&gt;content&lt;/tag&gt;</code>. Self-closing tags: <code>&lt;br /&gt;</code>, <code>&lt;img /&gt;</code>, <code>&lt;hr /&gt;</code>.</div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-teal">📄</span>Minimal HTML5 Template</h3>
+        <div class="code-label">every html file needs this skeleton</div>
+        <div class="code-block">
+          <pre><span class="ht">&lt;!DOCTYPE</span> <span class="ha">html</span><span class="ht">&gt;</span>
+<span class="ht">&lt;html</span> <span class="ha">lang</span>=<span class="hv">"en"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;head&gt;</span>
+    <span class="ht">&lt;meta</span> <span class="ha">charset</span>=<span class="hv">"UTF-8"</span><span class="ht">&gt;</span>
+    <span class="ht">&lt;title&gt;</span>Page Title<span class="ht">&lt;/title&gt;</span>
+  <span class="ht">&lt;/head&gt;</span>
+  <span class="ht">&lt;body&gt;</span>
+    <span class="hc">&lt;!-- Content goes here --&gt;</span>
+  <span class="ht">&lt;/body&gt;</span>
+<span class="ht">&lt;/html&gt;</span></pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🏷️</span>Required Tags Explained</h3>
+        <table class="ref-table">
+          <tr><th>Tag</th><th>Purpose</th></tr>
+          <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declares HTML5 to browser</td></tr>
+          <tr><td><code>&lt;html lang="en"&gt;</code></td><td>Root; declares language</td></tr>
+          <tr><td><code>&lt;head&gt;</code></td><td>Metadata — not visible</td></tr>
+          <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Character encoding</td></tr>
+          <tr><td><code>&lt;title&gt;</code></td><td>Browser tab / window title</td></tr>
+          <tr><td><code>&lt;body&gt;</code></td><td>All visible content</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-pink">📝</span>Text Content Tags</h3>
+        <table class="ref-table">
+          <tr><th>Tag</th><th>Result</th></tr>
+          <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Headings (h1 = largest, h6 = smallest). Use only ONE h1 per page.</td></tr>
+          <tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td></tr>
+          <tr><td><code>&lt;br /&gt;</code></td><td>Line break (self-closing)</td></tr>
+          <tr><td><code>&lt;hr /&gt;</code></td><td>Horizontal rule / divider</td></tr>
+          <tr><td><code>&lt;b&gt;</code> / <code>&lt;strong&gt;</code></td><td>Bold / semantically important</td></tr>
+          <tr><td><code>&lt;i&gt;</code> / <code>&lt;em&gt;</code></td><td>Italic / emphasis</td></tr>
+          <tr><td><code>&lt;!-- --&gt;</code></td><td>Comment — ignored by browser</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">🔗</span>Links &amp; Images</h3>
+        <div class="code-label">Anchor tag</div>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- External link --&gt;</span>
+<span class="ht">&lt;a</span> <span class="ha">href</span>=<span class="hv">"https://google.com"</span>
+   <span class="ha">target</span>=<span class="hv">"_blank"</span><span class="ht">&gt;</span>Google<span class="ht">&lt;/a&gt;</span>
+
+<span class="hc">&lt;!-- Internal anchor --&gt;</span>
+<span class="ht">&lt;a</span> <span class="ha">href</span>=<span class="hv">"#section1"</span><span class="ht">&gt;</span>Go to Section 1<span class="ht">&lt;/a&gt;</span>
+<span class="ht">&lt;h2</span> <span class="ha">id</span>=<span class="hv">"section1"</span><span class="ht">&gt;</span>Section 1<span class="ht">&lt;/h2&gt;</span>
+
+<span class="hc">&lt;!-- Image --&gt;</span>
+<span class="ht">&lt;img</span> <span class="ha">src</span>=<span class="hv">"photo.jpg"</span>
+     <span class="ha">alt</span>=<span class="hv">"Description"</span>
+     <span class="ha">width</span>=<span class="hv">"300"</span>
+     <span class="ha">height</span>=<span class="hv">"200"</span> <span class="ht">/&gt;</span></pre>
+        </div>
+        <ul>
+          <li>Image formats: <strong>PNG</strong> (lossless/logos), <strong>JPG</strong> (photos), <strong>GIF</strong> (animation)</li>
+          <li><code>alt</code> text is vital for accessibility</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-green">📦</span>div &amp; span</h3>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- div = block container --&gt;</span>
+<span class="ht">&lt;div</span> <span class="ha">style</span>=<span class="hv">"color:red"</span><span class="ht">&gt;</span>
+  A block section
+<span class="ht">&lt;/div&gt;</span>
+
+<span class="hc">&lt;!-- span = inline container --&gt;</span>
+<span class="ht">&lt;p&gt;</span>Some
+  <span class="ht">&lt;span</span> <span class="ha">style</span>=<span class="hv">"font-weight:bold"</span><span class="ht">&gt;</span>
+    bold text
+  <span class="ht">&lt;/span&gt;</span>
+here.
+<span class="ht">&lt;/p&gt;</span></pre>
+        </div>
+        <ul>
+          <li><code>&lt;div&gt;</code> — block-level, creates new visual line</li>
+          <li><code>&lt;span&gt;</code> — inline, stays in flow of text</li>
+          <li>Both heavily used with CSS for styling</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — QUICK TAGS REFERENCE
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Common HTML Tags Reference<span class="accent-dot">.</span></h2>
+    </div>
+    <div class="full-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>Tag</th><th>Type</th><th>What it does</th><th>Key Attributes</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declaration</td><td>Tells browser: this is HTML5</td><td>—</td></tr>
+          <tr><td><code>&lt;html&gt;</code></td><td>Root</td><td>Wraps the entire document</td><td><code>lang</code></td></tr>
+          <tr><td><code>&lt;head&gt;</code></td><td>Metadata</td><td>Contains non-visible page info</td><td>—</td></tr>
+          <tr><td><code>&lt;title&gt;</code></td><td>Metadata</td><td>Browser tab title</td><td>—</td></tr>
+          <tr><td><code>&lt;meta&gt;</code></td><td>Metadata</td><td>Encoding, viewport, SEO info</td><td><code>charset</code>, <code>name</code>, <code>content</code></td></tr>
+          <tr><td><code>&lt;body&gt;</code></td><td>Content</td><td>All visible page content lives here</td><td>—</td></tr>
+          <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Block</td><td>Headings, h1 biggest</td><td>—</td></tr>
+          <tr><td><code>&lt;p&gt;</code></td><td>Block</td><td>Paragraph</td><td>—</td></tr>
+          <tr><td><code>&lt;br /&gt;</code></td><td>Inline</td><td>Line break (self-closing)</td><td>—</td></tr>
+          <tr><td><code>&lt;hr /&gt;</code></td><td>Block</td><td>Horizontal rule (self-closing)</td><td>—</td></tr>
+          <tr><td><code>&lt;b&gt;</code> / <code>&lt;strong&gt;</code></td><td>Inline</td><td>Bold / important text</td><td>—</td></tr>
+          <tr><td><code>&lt;i&gt;</code> / <code>&lt;em&gt;</code></td><td>Inline</td><td>Italic / emphasized text</td><td>—</td></tr>
+          <tr><td><code>&lt;a&gt;</code></td><td>Inline</td><td>Hyperlink</td><td><code>href</code>, <code>target</code></td></tr>
+          <tr><td><code>&lt;img /&gt;</code></td><td>Inline</td><td>Image (self-closing)</td><td><code>src</code>, <code>alt</code>, <code>width</code>, <code>height</code></td></tr>
+          <tr><td><code>&lt;div&gt;</code></td><td>Block</td><td>Block container</td><td><code>id</code>, <code>class</code>, <code>style</code></td></tr>
+          <tr><td><code>&lt;span&gt;</code></td><td>Inline</td><td>Inline container</td><td><code>id</code>, <code>class</code>, <code>style</code></td></tr>
+          <tr><td><code>&lt;ul&gt;</code></td><td>Block</td><td>Unordered (bullet) list</td><td><code>style</code></td></tr>
+          <tr><td><code>&lt;ol&gt;</code></td><td>Block</td><td>Ordered (numbered) list</td><td><code>type</code>, <code>start</code></td></tr>
+          <tr><td><code>&lt;li&gt;</code></td><td>Block</td><td>List item (inside ul or ol)</td><td>—</td></tr>
+          <tr><td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td><td>Block</td><td>Definition list, term, description</td><td>—</td></tr>
+          <tr><td><code>&lt;table&gt;</code></td><td>Block</td><td>Table</td><td><code>border</code>, <code>cellpadding</code></td></tr>
+          <tr><td><code>&lt;tr&gt;</code></td><td>Table</td><td>Table row</td><td>—</td></tr>
+          <tr><td><code>&lt;td&gt;</code></td><td>Table</td><td>Table data cell</td><td><code>colspan</code>, <code>rowspan</code></td></tr>
+          <tr><td><code>&lt;th&gt;</code></td><td>Table</td><td>Table header cell (bold+centred)</td><td><code>colspan</code>, <code>rowspan</code></td></tr>
+          <tr><td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td><td>Table</td><td>Semantic table sections</td><td>—</td></tr>
+          <tr><td><code>&lt;form&gt;</code></td><td>Block</td><td>Input form container</td><td><code>action</code>, <code>method</code></td></tr>
+          <tr><td><code>&lt;input /&gt;</code></td><td>Inline</td><td>Form input field</td><td><code>type</code>, <code>name</code>, <code>value</code></td></tr>
+          <tr><td><code>&lt;textarea&gt;</code></td><td>Block</td><td>Multi-line text input</td><td><code>rows</code>, <code>cols</code></td></tr>
+          <tr><td><code>&lt;select&gt;</code> / <code>&lt;option&gt;</code></td><td>Inline</td><td>Dropdown list</td><td><code>name</code>, <code>value</code></td></tr>
+          <tr><td><code>&lt;label&gt;</code></td><td>Inline</td><td>Associates text with a form control</td><td><code>for</code></td></tr>
+          <tr><td><code>&lt;audio&gt;</code></td><td>Block</td><td>Embed audio</td><td><code>controls</code>, <code>src</code></td></tr>
+          <tr><td><code>&lt;video&gt;</code></td><td>Block</td><td>Embed video</td><td><code>controls</code>, <code>width</code>, <code>height</code></td></tr>
+          <tr><td><code>&lt;canvas&gt;</code></td><td>Block</td><td>JavaScript drawing surface</td><td><code>id</code>, <code>width</code>, <code>height</code></td></tr>
+          <tr><td><code>&lt;svg&gt;</code></td><td>Block</td><td>Scalable Vector Graphics container</td><td><code>width</code>, <code>height</code></td></tr>
+          <tr><td><code>&lt;iframe&gt;</code></td><td>Inline</td><td>Embeds another web page</td><td><code>src</code>, <code>width</code>, <code>height</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4 — LISTS & TABLES
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Lists &amp; Tables<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-teal">📋</span>Lists</h3>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- Ordered list --&gt;</span>
+<span class="ht">&lt;ol</span> <span class="ha">type</span>=<span class="hv">"1"</span><span class="ht">&gt;</span>  <span class="hc">&lt;!-- 1 A a I i --&gt;</span>
+  <span class="ht">&lt;li&gt;</span>Item one<span class="ht">&lt;/li&gt;</span>
+  <span class="ht">&lt;li&gt;</span>Item two<span class="ht">&lt;/li&gt;</span>
+<span class="ht">&lt;/ol&gt;</span>
+
+<span class="hc">&lt;!-- Unordered list --&gt;</span>
+<span class="ht">&lt;ul</span> <span class="ha">style</span>=<span class="hv">"list-style-type:disc"</span><span class="ht">&gt;</span>
+  <span class="hc">&lt;!-- disc | circle | square | none --&gt;</span>
+  <span class="ht">&lt;li&gt;</span>Apple<span class="ht">&lt;/li&gt;</span>
+  <span class="ht">&lt;li&gt;</span>Orange<span class="ht">&lt;/li&gt;</span>
+<span class="ht">&lt;/ul&gt;</span>
+
+<span class="hc">&lt;!-- Definition list --&gt;</span>
+<span class="ht">&lt;dl&gt;</span>
+  <span class="ht">&lt;dt&gt;</span>HTML<span class="ht">&lt;/dt&gt;</span>
+  <span class="ht">&lt;dd&gt;</span>Markup language…<span class="ht">&lt;/dd&gt;</span>
+<span class="ht">&lt;/dl&gt;</span></pre>
+        </div>
+        <ul style="margin-top:8px">
+          <li>Lists can be <strong>nested</strong> — put a <code>&lt;ul&gt;</code> inside an <code>&lt;li&gt;</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🗃️</span>Tables — Full Structure</h3>
+        <div class="code-block">
+          <pre><span class="ht">&lt;table</span> <span class="ha">border</span>=<span class="hv">"1"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;colgroup&gt;&lt;col</span> <span class="ha">style</span>=<span class="hv">"width:100px"</span>/><span class="ht">&lt;/colgroup&gt;</span>
+  <span class="ht">&lt;thead&gt;</span>
+    <span class="ht">&lt;tr&gt;&lt;th&gt;</span>Name<span class="ht">&lt;/th&gt;&lt;th&gt;</span>Score<span class="ht">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="ht">&lt;/thead&gt;</span>
+  <span class="ht">&lt;tfoot&gt;</span>  <span class="hc">&lt;!-- coded BEFORE tbody --&gt;</span>
+    <span class="ht">&lt;tr&gt;&lt;td&gt;</span>Total<span class="ht">&lt;/td&gt;&lt;td&gt;</span>200<span class="ht">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="ht">&lt;/tfoot&gt;</span>
+  <span class="ht">&lt;tbody&gt;</span>
+    <span class="ht">&lt;tr&gt;&lt;td&gt;</span>Alice<span class="ht">&lt;/td&gt;&lt;td&gt;</span>95<span class="ht">&lt;/td&gt;&lt;/tr&gt;</span>
+    <span class="ht">&lt;tr&gt;&lt;td&gt;</span>Bob<span class="ht">&lt;/td&gt;&lt;td&gt;</span>105<span class="ht">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="ht">&lt;/tbody&gt;</span>
+<span class="ht">&lt;/table&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-pink">↔️</span>colspan &amp; rowspan</h3>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- Cell spans 2 columns --&gt;</span>
+<span class="ht">&lt;td</span> <span class="ha">colspan</span>=<span class="hv">"2"</span><span class="ht">&gt;</span>Wide cell<span class="ht">&lt;/td&gt;</span>
+
+<span class="hc">&lt;!-- Cell spans 2 rows --&gt;</span>
+<span class="ht">&lt;td</span> <span class="ha">rowspan</span>=<span class="hv">"2"</span><span class="ht">&gt;</span>Tall cell<span class="ht">&lt;/td&gt;</span></pre>
+        </div>
+        <ul>
+          <li><code>colspan</code> — merges cells horizontally</li>
+          <li><code>rowspan</code> — merges cells vertically</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">🎨</span>Table Styling</h3>
+        <div class="code-block">
+          <pre><span class="hc">/* In &lt;style&gt; tag */</span>
+<span class="ht">table</span>, <span class="ht">th</span>, <span class="ht">td</span> {
+  <span class="ha">border</span>: <span class="hv">1px solid black</span>;
+  <span class="ha">border-collapse</span>: <span class="hv">collapse</span>;
+}
+<span class="ht">th</span>, <span class="ht">td</span> { <span class="ha">padding</span>: <span class="hv">8px</span>; }
+
+<span class="hc">/* Zebra stripes */</span>
+<span class="ht">tr:nth-child(even)</span> {
+  <span class="ha">background-color</span>: <span class="hv">#D6EEEE</span>;
+}</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">💡</span>Table Tips</h3>
+        <ul>
+          <li><code>&lt;tfoot&gt;</code> is written BEFORE <code>&lt;tbody&gt;</code> in code but renders at bottom.</li>
+          <li>Use CSS <code>border-collapse: collapse</code> to remove double borders.</li>
+          <li><code>border-spacing</code> controls gap between cells (when not collapsed).</li>
+          <li>Nested tables: put <code>&lt;table&gt;</code> inside a <code>&lt;td&gt;</code>.</li>
+          <li><strong>Don't use tables for layout</strong> — use CSS flexbox/grid instead.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 5 — FORMS
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>HTML Forms<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="callout">Forms let users enter data that is sent to a server for processing. A form needs <code>action</code> (where to send data) and <code>method</code> (how to send it). JavaScript validates data client-side before submission.</div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">📝</span>Form Structure</h3>
+        <div class="code-block">
+          <pre><span class="ht">&lt;form</span> <span class="ha">action</span>=<span class="hv">"/submit"</span>
+      <span class="ha">method</span>=<span class="hv">"post"</span><span class="ht">&gt;</span>
+
+  <span class="ht">&lt;label</span> <span class="ha">for</span>=<span class="hv">"name"</span><span class="ht">&gt;</span>Name:<span class="ht">&lt;/label&gt;</span>
+  <span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"text"</span>
+         <span class="ha">id</span>=<span class="hv">"name"</span>
+         <span class="ha">name</span>=<span class="hv">"username"</span>
+         <span class="ha">maxlength</span>=<span class="hv">"30"</span><span class="ht">&gt;</span>
+
+  <span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"submit"</span>
+         <span class="ha">value</span>=<span class="hv">"Submit"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/form&gt;</span></pre>
+        </div>
+        <ul style="margin-top:8px">
+          <li><strong>GET</strong> — data appended to URL (?key=val), limited to 2000 chars, bookmarkable</li>
+          <li><strong>POST</strong> — data in request body, no length limit, not bookmarkable</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">🔘</span>All Input Types</h3>
+        <div class="tag-cloud">
+          <span class="tag">text</span><span class="tag">password</span><span class="tag">email</span>
+          <span class="tag">number</span><span class="tag">tel</span><span class="tag">url</span>
+          <span class="tag t2">checkbox</span><span class="tag t2">radio</span><span class="tag t2">range</span>
+          <span class="tag t3">date</span><span class="tag t3">time</span><span class="tag t3">month</span>
+          <span class="tag t4">submit</span><span class="tag t4">reset</span><span class="tag t4">button</span>
+          <span class="tag">file</span><span class="tag">hidden</span><span class="tag">image</span>
+          <span class="tag t2">color</span><span class="tag t2">search</span><span class="tag t2">week</span>
+        </div>
+        <div class="code-block" style="margin-top:10px">
+          <pre><span class="hc">&lt;!-- Radio group --&gt;</span>
+<span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"radio"</span> <span class="ha">name</span>=<span class="hv">"gender"</span>
+       <span class="ha">value</span>=<span class="hv">"m"</span><span class="ht">&gt;</span>Male
+<span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"radio"</span> <span class="ha">name</span>=<span class="hv">"gender"</span>
+       <span class="ha">value</span>=<span class="hv">"f"</span><span class="ht">&gt;</span>Female
+
+<span class="hc">&lt;!-- Checkbox --&gt;</span>
+<span class="ht">&lt;input</span> <span class="ha">type</span>=<span class="hv">"checkbox"</span>
+       <span class="ha">name</span>=<span class="hv">"agree"</span>
+       <span class="ha">checked</span><span class="ht">&gt;</span>I agree</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-pink">📃</span>Textarea &amp; Select</h3>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- Multi-line text --&gt;</span>
+<span class="ht">&lt;textarea</span> <span class="ha">name</span>=<span class="hv">"msg"</span>
+           <span class="ha">rows</span>=<span class="hv">"4"</span>
+           <span class="ha">cols</span>=<span class="hv">"30"</span><span class="ht">&gt;&lt;/textarea&gt;</span>
+
+<span class="hc">&lt;!-- Dropdown --&gt;</span>
+<span class="ht">&lt;select</span> <span class="ha">name</span>=<span class="hv">"color"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;option</span> <span class="ha">value</span>=<span class="hv">"red"</span><span class="ht">&gt;</span>Red<span class="ht">&lt;/option&gt;</span>
+  <span class="ht">&lt;option</span> <span class="ha">value</span>=<span class="hv">"blue"</span><span class="ht">&gt;</span>Blue<span class="ht">&lt;/option&gt;</span>
+<span class="ht">&lt;/select&gt;</span></pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">⚙️</span>Input Attributes</h3>
+        <table class="ref-table">
+          <tr><th>Attribute</th><th>Effect</th></tr>
+          <tr><td><code>name</code></td><td>Identifies field when data is submitted</td></tr>
+          <tr><td><code>value</code></td><td>Pre-set / default value</td></tr>
+          <tr><td><code>maxlength</code></td><td>Max characters allowed</td></tr>
+          <tr><td><code>size</code></td><td>Visible width in characters</td></tr>
+          <tr><td><code>readonly</code></td><td>Visible but not editable</td></tr>
+          <tr><td><code>disabled</code></td><td>Greyed out; not submitted</td></tr>
+          <tr><td><code>checked</code></td><td>Pre-checked radio/checkbox</td></tr>
+          <tr><td><code>placeholder</code></td><td>Hint text inside field</td></tr>
+          <tr><td><code>required</code></td><td>HTML5: must fill before submit</td></tr>
+          <tr><td><code>min</code> / <code>max</code></td><td>Numeric/date range</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🎵</span>Audio &amp; Video</h3>
+        <div class="code-block">
+          <pre><span class="ht">&lt;audio</span> <span class="ha">controls</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;source</span> <span class="ha">src</span>=<span class="hv">"song.mp3"</span>
+          <span class="ha">type</span>=<span class="hv">"audio/mpeg"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/audio&gt;</span>
+
+<span class="ht">&lt;video</span> <span class="ha">width</span>=<span class="hv">"320"</span>
+       <span class="ha">height</span>=<span class="hv">"240"</span>
+       <span class="ha">controls</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;source</span> <span class="ha">src</span>=<span class="hv">"clip.mp4"</span>
+          <span class="ha">type</span>=<span class="hv">"video/mp4"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/video&gt;</span></pre>
+        </div>
+        <ul>
+          <li><code>controls</code> shows play/pause/volume UI</li>
+          <li>Multiple <code>&lt;source&gt;</code> tags = fallback formats</li>
+          <li>Always set <code>width</code> &amp; <code>height</code> on video to avoid page flicker</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 6 — FRAMES & IFRAMES
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s6">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Frames &amp; iFrames<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🪟</span>Framesets (Legacy)</h3>
+        <div class="callout pink" style="margin-bottom:10px">Note: <code>&lt;frameset&gt;</code> is deprecated in HTML5. Modern alternative: CSS Grid/Flexbox.</div>
+        <div class="code-block">
+          <pre><span class="ht">&lt;html&gt;</span>
+<span class="ht">&lt;head&gt;&lt;title&gt;</span>Frames<span class="ht">&lt;/title&gt;&lt;/head&gt;</span>
+
+<span class="hc">&lt;!-- NO &lt;body&gt; tag in frameset! --&gt;</span>
+<span class="ht">&lt;frameset</span> <span class="ha">rows</span>=<span class="hv">"100,*"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;frame</span> <span class="ha">name</span>=<span class="hv">"top"</span>
+         <span class="ha">src</span>=<span class="hv">"header.html"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;frame</span> <span class="ha">name</span>=<span class="hv">"bottom"</span>
+         <span class="ha">src</span>=<span class="hv">"content.html"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/frameset&gt;</span>
+<span class="ht">&lt;/html&gt;</span></pre>
+        </div>
+        <ul>
+          <li><code>rows="100,*"</code> — 100px top, rest to bottom</li>
+          <li><code>cols="200,*"</code> — 200px left, rest to right</li>
+          <li><code>rows="1*,4*"</code> — bottom always 4× top</li>
+          <li><strong>Always include a wildcard <code>*</code></strong> for responsive sizing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">🔗</span>Targeting Frames with Links</h3>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- In header.html --&gt;</span>
+<span class="ht">&lt;a</span> <span class="ha">href</span>=<span class="hv">"page1.html"</span>
+   <span class="ha">target</span>=<span class="hv">"bottom"</span><span class="ht">&gt;</span>
+  Link 1
+<span class="ht">&lt;/a&gt;</span>
+
+<span class="hc">&lt;!-- target values: --&gt;</span>
+<span class="hc">&lt;!-- _blank  = new window  --&gt;</span>
+<span class="hc">&lt;!-- _self   = same frame  --&gt;</span>
+<span class="hc">&lt;!-- _top    = full window --&gt;</span>
+<span class="hc">&lt;!-- "name"  = named frame --&gt;</span></pre>
+        </div>
+        <ul>
+          <li>The <code>target</code> in a link must match the <code>name</code> of a frame</li>
+          <li>Clicking the link changes content in the named frame only</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-gold">📌</span>iFrame (Inline Frame)</h3>
+        <div class="code-block">
+          <pre><span class="ht">&lt;iframe</span>
+  <span class="ha">src</span>=<span class="hv">"https://example.com"</span>
+  <span class="ha">width</span>=<span class="hv">"600"</span>
+  <span class="ha">height</span>=<span class="hv">"400"</span>
+  <span class="ha">title</span>=<span class="hv">"Embedded page"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/iframe&gt;</span></pre>
+        </div>
+        <ul>
+          <li>Can appear <strong>anywhere</strong> in a document (unlike frameset)</li>
+          <li>Embeds another document in a rectangle</li>
+          <li>Used for YouTube embeds, Google Maps, ads, etc.</li>
+          <li>Pro: third-party content updates automatically</li>
+          <li>Con: security risk if source is untrusted (XSS/phishing)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-pink">⚖️</span>Frames — Pros &amp; Cons</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <div style="color:var(--accent3); font-size:12px; font-weight:700; margin-bottom:6px;">✅ Advantages</div>
+            <ul>
+              <li>Multiple content areas</li>
+              <li>Navigation stays fixed</li>
+              <li>Independent scrolling</li>
+            </ul>
+          </div>
+          <div>
+            <div style="color:var(--accent2); font-size:12px; font-weight:700; margin-bottom:6px;">❌ Disadvantages</div>
+            <ul>
+              <li>Breaks 1-URL = 1-page model</li>
+              <li>Hard to debug</li>
+              <li>Browser-specific bugs</li>
+              <li>Deprecated in HTML5</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 7 — CANVAS & SVG
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s7">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Canvas &amp; SVG<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🖼️</span>Canvas (Raster — JavaScript)</h3>
+        <div class="callout" style="margin-bottom:10px">Canvas is a container. <strong>You must use JavaScript</strong> to actually draw on it.</div>
+        <div class="code-block">
+          <pre><span class="hc">&lt;!-- HTML --&gt;</span>
+<span class="ht">&lt;canvas</span> <span class="ha">id</span>=<span class="hv">"myCanvas"</span>
+        <span class="ha">width</span>=<span class="hv">"400"</span>
+        <span class="ha">height</span>=<span class="hv">"300"</span>
+        <span class="ha">style</span>=<span class="hv">"border:1px solid #000"</span><span class="ht">&gt;</span>
+<span class="ht">&lt;/canvas&gt;</span>
+
+<span class="hc">// JavaScript</span>
+<span class="hk">const</span> canvas =
+  document.getElementById(<span class="hv">'myCanvas'</span>);
+<span class="hk">const</span> ctx = canvas.getContext(<span class="hv">'2d'</span>);
+
+<span class="hc">// Draw rectangle</span>
+ctx.fillStyle = <span class="hv">'red'</span>;
+ctx.fillRect(<span class="hv">10</span>, <span class="hv">10</span>, <span class="hv">150</span>, <span class="hv">80</span>);</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">📐</span>SVG (Vector — XML-based)</h3>
+        <div class="callout teal" style="margin-bottom:10px">SVG = <strong>Scalable Vector Graphics</strong>. Resolution-independent. Defined in XML directly in HTML.</div>
+        <div class="code-block">
+          <pre><span class="ht">&lt;svg</span> <span class="ha">width</span>=<span class="hv">"200"</span> <span class="ha">height</span>=<span class="hv">"200"</span><span class="ht">&gt;</span>
+
+  <span class="hc">&lt;!-- Circle --&gt;</span>
+  <span class="ht">&lt;circle</span> <span class="ha">cx</span>=<span class="hv">"50"</span> <span class="ha">cy</span>=<span class="hv">"50"</span> <span class="ha">r</span>=<span class="hv">"40"</span>
+          <span class="ha">fill</span>=<span class="hv">"yellow"</span>
+          <span class="ha">stroke</span>=<span class="hv">"green"</span>
+          <span class="ha">stroke-width</span>=<span class="hv">"4"</span><span class="ht">/&gt;</span>
+
+  <span class="hc">&lt;!-- Rectangle --&gt;</span>
+  <span class="ht">&lt;rect</span> <span class="ha">x</span>=<span class="hv">"100"</span> <span class="ha">y</span>=<span class="hv">"10"</span>
+        <span class="ha">width</span>=<span class="hv">"80"</span> <span class="ha">height</span>=<span class="hv">"60"</span>
+        <span class="ha">fill</span>=<span class="hv">"blue"</span>
+        <span class="ha">rx</span>=<span class="hv">"10"</span> <span class="ha">ry</span>=<span class="hv">"10"</span><span class="ht">/&gt;</span>
+
+  <span class="hc">&lt;!-- Line --&gt;</span>
+  <span class="ht">&lt;line</span> <span class="ha">x1</span>=<span class="hv">"0"</span> <span class="ha">y1</span>=<span class="hv">"0"</span>
+        <span class="ha">x2</span>=<span class="hv">"200"</span> <span class="ha">y2</span>=<span class="hv">"200"</span>
+        <span class="ha">stroke</span>=<span class="hv">"black"</span><span class="ht">/&gt;</span>
+
+  <span class="hc">&lt;!-- Ellipse --&gt;</span>
+  <span class="ht">&lt;ellipse</span> <span class="ha">cx</span>=<span class="hv">"100"</span> <span class="ha">cy</span>=<span class="hv">"150"</span>
+           <span class="ha">rx</span>=<span class="hv">"80"</span> <span class="ha">ry</span>=<span class="hv">"40"</span>
+           <span class="ha">fill</span>=<span class="hv">"grey"</span><span class="ht">/&gt;</span>
+
+  <span class="hc">&lt;!-- Polygon (star) --&gt;</span>
+  <span class="ht">&lt;polygon</span>
+    <span class="ha">points</span>=<span class="hv">"100,10 40,198 190,78 10,78 160,198"</span>
+    <span class="ha">fill</span>=<span class="hv">"lime"</span>
+    <span class="ha">stroke</span>=<span class="hv">"purple"</span><span class="ht">/&gt;</span>
+<span class="ht">&lt;/svg&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-pink">⚖️</span>Canvas vs SVG</h3>
+        <table class="ref-table">
+          <tr><th>Feature</th><th>Canvas</th><th>SVG</th></tr>
+          <tr><td>Type</td><td>Pixel/Raster</td><td>Vector (XML)</td></tr>
+          <tr><td>Scripting</td><td>Requires JavaScript</td><td>Optional JS</td></tr>
+          <tr><td>Scaling</td><td>Loses quality</td><td>Perfect at any size</td></tr>
+          <tr><td>Event handling</td><td>Limited</td><td>Per-element support</td></tr>
+          <tr><td>Best for</td><td>Games, photo editing</td><td>Icons, logos, maps</td></tr>
+          <tr><td>Performance</td><td>Fast for many objects</td><td>Slow if DOM-heavy</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">🌈</span>SVG Gradient Example</h3>
+        <div class="code-block">
+          <pre><span class="ht">&lt;svg</span> <span class="ha">height</span>=<span class="hv">"130"</span> <span class="ha">width</span>=<span class="hv">"300"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;defs&gt;</span>
+    <span class="ht">&lt;linearGradient</span> <span class="ha">id</span>=<span class="hv">"grad1"</span>
+      <span class="ha">x1</span>=<span class="hv">"0%"</span> <span class="ha">y1</span>=<span class="hv">"0%"</span>
+      <span class="ha">x2</span>=<span class="hv">"100%"</span> <span class="ha">y2</span>=<span class="hv">"0%"</span><span class="ht">&gt;</span>
+      <span class="ht">&lt;stop</span> <span class="ha">offset</span>=<span class="hv">"0%"</span>
+            <span class="ha">style</span>=<span class="hv">"stop-color:yellow"</span><span class="ht">/&gt;</span>
+      <span class="ht">&lt;stop</span> <span class="ha">offset</span>=<span class="hv">"100%"</span>
+            <span class="ha">style</span>=<span class="hv">"stop-color:red"</span><span class="ht">/&gt;</span>
+    <span class="ht">&lt;/linearGradient&gt;</span>
+  <span class="ht">&lt;/defs&gt;</span>
+  <span class="ht">&lt;ellipse</span> <span class="ha">cx</span>=<span class="hv">"150"</span> <span class="ha">cy</span>=<span class="hv">"70"</span>
+           <span class="ha">rx</span>=<span class="hv">"130"</span> <span class="ha">ry</span>=<span class="hv">"55"</span>
+           <span class="ha">fill</span>=<span class="hv">"url(#grad1)"</span><span class="ht">/&gt;</span>
+<span class="ht">&lt;/svg&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 8 — UI/UX CONCEPTS
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s8">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <h2>UI vs UX Concepts<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🖥️</span>UI vs UX — Defined</h3>
+        <table class="ref-table">
+          <tr><th>Attribute</th><th>UI</th><th>UX</th></tr>
+          <tr><td>Focus</td><td>Look &amp; interaction quality</td><td>Purpose &amp; overall experience</td></tr>
+          <tr><td>Scope</td><td>Visual elements users touch</td><td>Entire journey: research → use</td></tr>
+          <tr><td>Analogy</td><td>The driving console</td><td>The entire car</td></tr>
+          <tr><td>Output</td><td>Cohesive visual interface</td><td>Seamless, satisfying product</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-pink">🎭</span>Types of User Interfaces</h3>
+        <ul>
+          <li><strong>GUI</strong> — Graphical User Interface: visual icons, windows, menus (most apps)</li>
+          <li><strong>VUI</strong> — Voice UI: Siri, Alexa, Google Assistant</li>
+          <li><strong>Gesture-Based</strong> — VR/AR games, touchscreens</li>
+        </ul>
+        <div class="callout pink" style="margin-top:10px">
+          Good UI should be <strong>"invisible"</strong> — so intuitive users don't think about it.
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-teal">✨</span>8 Qualities of Great UIs</h3>
+        <ul>
+          <li><strong>Clarity</strong> — language, flow, hierarchy make sense</li>
+          <li><strong>Concision</strong> — no bloat</li>
+          <li><strong>Familiarity</strong> — real-world metaphors</li>
+          <li><strong>Responsiveness</strong> — fast &amp; gives feedback</li>
+          <li><strong>Consistency</strong> — same patterns throughout</li>
+          <li><strong>Aesthetics</strong> — enjoyable to use</li>
+          <li><strong>Efficiency</strong> — shortcuts, minimal steps</li>
+          <li><strong>Forgiveness</strong> — easy undo / recovery</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">🎨</span>UI Design Toolbox</h3>
+        <ul>
+          <li><strong>Layout</strong> — structure and hierarchy through spacing</li>
+          <li><strong>Shape &amp; Size</strong> — differentiate and indicate importance</li>
+          <li><strong>Color</strong> — attract attention, express meaning</li>
+          <li><strong>Contrast</strong> — emphasize or de-emphasize</li>
+          <li><strong>Texture</strong> — communicate affordances</li>
+          <li><strong>White Space</strong> — group related elements, prevent clutter</li>
+          <li><strong>Typography</strong> — legibility and personality</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🏗️</span>UI Frameworks</h3>
+        <ul>
+          <li>Pre-built reusable components (buttons, forms, menus)</li>
+          <li>Examples: <strong>React, Bootstrap, Material UI, Semantic UI, Ext JS</strong></li>
+          <li>Benefits: faster dev, consistency, cross-browser compat</li>
+          <li>Challenges: large file sizes, vendor lock-in, less flexibility</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 9 — DESIGN PRINCIPLES
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s9">
+    <div class="section-head">
+      <span class="section-num">09</span>
+      <h2>Design Principles &amp; Theory<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h3><span class="card-icon ci-pink">🎨</span>7 Design Principles</h3>
+        <div class="principle">
+          <span class="p-num">01</span>
+          <div class="p-content"><h4>Hierarchy</h4><p>Guide the eye via size, color, layout. Show what's most important first.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">02</span>
+          <div class="p-content"><h4>Repetition</h4><p>Repeat colors, shapes, fonts to create rhythm and cohesion.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">03</span>
+          <div class="p-content"><h4>Balance</h4><p>Symmetrical = formal. Asymmetrical = dynamic. Prevents visual chaos.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">04</span>
+          <div class="p-content"><h4>Emphasis</h4><p>Use contrasting color, size, or borders to draw attention to key elements.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">05</span>
+          <div class="p-content"><h4>White Space</h4><p>Empty space isn't wasted — it separates content and aids readability.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">06</span>
+          <div class="p-content"><h4>Color Theory</h4><p>Primary/secondary harmony, contrast for attention, symbolic color meanings.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num">07</span>
+          <div class="p-content"><h4>Typography</h4><p>Choose fonts for hierarchy, alignment, contrast and readability across devices.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">🏛️</span>Design Approaches</h3>
+        <div class="principle">
+          <span class="p-num" style="background:rgba(224,108,170,0.12);color:var(--accent2);border-color:rgba(224,108,170,0.3)">Flat</span>
+          <div class="p-content"><h4>Flat Design</h4><p>Minimalist, clean, 2D illustrations, bright colors. No gradients/shadows. Fast loading. Focus on content.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num" style="background:rgba(78,205,196,0.12);color:var(--accent3);border-color:rgba(78,205,196,0.3)">Skeu</span>
+          <div class="p-content"><h4>Skeuomorphism</h4><p>Mimics real-world objects digitally (trash can = delete, leather bookshelf). Textures, shadows, depth.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num" style="background:rgba(247,183,49,0.12);color:var(--accent4);border-color:rgba(247,183,49,0.3)">Mat</span>
+          <div class="p-content"><h4>Material Design (Google)</h4><p>Flat + shadow effects + motion. Responsive animations. Intuitive layering.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num" style="background:rgba(91,141,239,0.12);color:var(--accent);border-color:rgba(91,141,239,0.3)">Neu</span>
+          <div class="p-content"><h4>Neumorphism</h4><p>Soft UI — subtle shadows mimic physical depth. Middle ground between flat and skeuomorphism.</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-num" style="background:rgba(80,200,120,0.12);color:#50c878;border-color:rgba(80,200,120,0.3)">Atom</span>
+          <div class="p-content"><h4>Atomic Design</h4><p>Break UI into atoms → molecules → organisms → templates. Promotes reusability and consistency.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">🌈</span>Color in UI</h3>
+        <ul>
+          <li><strong>HEX codes</strong> — <code>#FF5733</code> — precise color for web</li>
+          <li><strong>RGB</strong> — <code>rgb(255,87,51)</code></li>
+          <li><strong>Color schemes</strong>: complementary, analogous, triadic</li>
+          <li><strong>Color contrast</strong> is essential for accessibility (WCAG standards)</li>
+          <li>Colors evoke emotions — blue=trust, red=urgency, green=success</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-pink">🔤</span>Typography</h3>
+        <ul>
+          <li><strong>Typeface</strong> = family (e.g. Arial); <strong>Font</strong> = specific style (Arial Bold 14px)</li>
+          <li>Hierarchy: H1 &gt; H2 &gt; body text &gt; caption — differentiate via size, weight, color</li>
+          <li>Legibility across all screen sizes is non-negotiable</li>
+          <li>Choose fonts matching brand personality and audience</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">📄</span>Types of Web Design</h3>
+        <ul>
+          <li><strong>E-commerce</strong> — clear nav, easy checkout, trust signals</li>
+          <li><strong>One-Page</strong> — linear scroll, good for storytelling</li>
+          <li><strong>Corporate</strong> — professional aesthetics, brand consistency</li>
+          <li><strong>Portfolio</strong> — high-quality visuals, work showcase</li>
+          <li><strong>Blog</strong> — categorization, SEO-friendly</li>
+          <li><strong>Landing Page</strong> — single CTA, maximise conversions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 10 — QUICK EXAM REFERENCE
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="s10">
+    <div class="section-head">
+      <span class="section-num">10</span>
+      <h2>Quick Exam Reference<span class="accent-dot">.</span></h2>
+    </div>
+
+    <div class="card-grid" style="margin-bottom:16px">
+      <div class="card">
+        <h3><span class="card-icon ci-blue">⚡</span>Key Facts to Remember</h3>
+        <ul>
+          <li>HTML = structure, CSS = presentation, JS = behavior</li>
+          <li>HTML5 is the current standard — backwards compatible</li>
+          <li><code>!DOCTYPE html</code> must be first line of every HTML5 page</li>
+          <li>Tags are case-insensitive but should be lowercase</li>
+          <li>Attributes must be in quotes (XHTML strict)</li>
+          <li>All tags must have endings (self-close if needed: <code>&lt;br /&gt;</code>)</li>
+          <li>W3C sets web standards; validate at <code>validator.w3.org</code></li>
+          <li>DNS converts domain names → IP addresses</li>
+          <li>HTTP = rules for browser-server communication</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-teal">🗺️</span>Form Methods — GET vs POST</h3>
+        <table class="ref-table">
+          <tr><th></th><th>GET</th><th>POST</th></tr>
+          <tr><td>Data location</td><td>Appended to URL</td><td>Request body</td></tr>
+          <tr><td>Max size</td><td>~2000 chars</td><td>No limit</td></tr>
+          <tr><td>Bookmarkable</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Security</td><td>Low (visible)</td><td>Better</td></tr>
+          <tr><td>Use when</td><td>Read / search</td><td>Write / sensitive data</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-pink">🎯</span>Ordered List Types</h3>
+        <table class="ref-table">
+          <tr><th>type=</th><th>Output</th></tr>
+          <tr><td><code>"1"</code></td><td>1, 2, 3… (default)</td></tr>
+          <tr><td><code>"A"</code></td><td>A, B, C…</td></tr>
+          <tr><td><code>"a"</code></td><td>a, b, c…</td></tr>
+          <tr><td><code>"I"</code></td><td>I, II, III…</td></tr>
+          <tr><td><code>"i"</code></td><td>i, ii, iii…</td></tr>
+        </table>
+        <div style="margin-top:10px;">
+          <strong style="font-size:12px;color:var(--muted)">Unordered list styles:</strong>
+          <div class="tag-cloud" style="margin-top:6px">
+            <span class="tag">disc</span><span class="tag">circle</span><span class="tag">square</span><span class="tag t3">none</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="card-icon ci-gold">📦</span>SVG Shape Quick Ref</h3>
+        <table class="ref-table">
+          <tr><th>Shape</th><th>Key Attributes</th></tr>
+          <tr><td><code>&lt;circle&gt;</code></td><td>cx, cy, r</td></tr>
+          <tr><td><code>&lt;rect&gt;</code></td><td>x, y, width, height, rx, ry</td></tr>
+          <tr><td><code>&lt;line&gt;</code></td><td>x1, y1, x2, y2</td></tr>
+          <tr><td><code>&lt;ellipse&gt;</code></td><td>cx, cy, rx, ry</td></tr>
+          <tr><td><code>&lt;polygon&gt;</code></td><td>points (space-separated x,y pairs)</td></tr>
+          <tr><td><code>&lt;text&gt;</code></td><td>x, y, fill, font-size</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <strong>🏆 Course Outcomes:</strong>
+      CO01: Understand WWW basics (L2) · CO02: HTML5 fundamentals (L2) · CO03: CSS &amp; JS fundamentals (L2) · CO04: Design &amp; deploy a web app (L3)
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="section-head" style="margin-bottom:16px">
+        <span class="section-num" style="background:rgba(224,108,170,0.1);color:var(--accent2);border-color:rgba(224,108,170,0.3)">⚠️</span>
+        <h2 style="font-size:18px">Common Exam Traps</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <ul>
+            <li><code>&lt;tfoot&gt;</code> comes <strong>before</strong> <code>&lt;tbody&gt;</code> in code but renders last</li>
+            <li>Frameset pages must <strong>NOT</strong> have a <code>&lt;body&gt;</code> tag</li>
+            <li>Always include a <code>*</code> wildcard in frameset row/col definitions</li>
+            <li><code>&lt;frameset&gt;</code> is deprecated — HTML5 doesn't support it</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li>Canvas is just a <em>container</em> — drawing requires JS</li>
+            <li>SVG is resolution-independent (vector); Canvas is not (raster)</li>
+            <li><code>colspan</code> = horizontal merge; <code>rowspan</code> = vertical merge</li>
+            <li>Radio buttons with the same <code>name</code> form a group (only 1 selectable)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li>UI = how it looks/works; UX = entire experience including research &amp; branding</li>
+            <li>Flat design ≠ Skeuomorphism ≠ Material Design — know the differences</li>
+            <li><code>&lt;th&gt;</code> = header cell (bold + centred by default); <code>&lt;td&gt;</code> = data cell</li>
+            <li><code>disabled</code> inputs are NOT submitted with the form; <code>readonly</code> ones are</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  23CSE113 · User Interface Design · Complete Study Sheet · Generated for your exam success 🚀
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+<html>
+    <body onload="checkscope();">
+        <script>
+        var myVar="global";
+        function checkscope(){
+            var myVar = "local";
+            document.write(myVar);
+        }
+        </script>
+    </body>
+</html>

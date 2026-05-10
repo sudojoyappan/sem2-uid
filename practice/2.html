@@ -1,0 +1,79 @@
+<html>
+    <head>
+        <style>
+            option{
+                padding: 10px;
+            }
+            select{
+                width: 500px;
+            }
+        </style>
+    </head>
+    <body>
+        <fieldset>
+            <legend>Personal Information</legend>
+            <form>
+                <p>Name:</p>
+                <input type="text"> 
+                <p>Age:</p>
+                <input type="number">
+                <p>Email</p>
+                <input type="email">
+                <p>Date of Birth</p>
+                <input type="date">
+            </form>
+        </fieldset>
+        <fieldset>
+            <legend>Device Ownership</legend> 
+            <form>
+                <p>Select the device you own:</p>
+                <select size="5" multiple>
+                    <option>Smartphone</option>
+                    <option>Laptop</option>
+                    <option>Desktop</option>
+                    <option>Tablet</option>
+                </select>
+                <p>Other devices:</p>
+                <input type="text" value="Please specify other devices">
+            </form>
+            
+        </fieldset>
+        <fieldset>
+            <legend>Usage Platforms</legend>
+            <form>
+                <p>Average daily usage of devices (in hours)</p>
+                <input type="range">
+                <p>Types of activities</p>
+                <input type="checkbox" >
+                <p>Work</p><br>
+                <input type="checkbox">
+                <p>Entertainment</p><br>
+                <input type="checkbox">
+                <p>Education</p><br>
+                <input type="checkbox">
+                <p>Social</p><br>
+                <p>Favourite Application</p>
+                <input type="text" value="e.g. Whatsapp, Youtube">
+            </form>
+        </fieldset>
+        <fieldset>
+            <legend>Preferences and Future Interests</legend>
+            <p>Technology Interests:</p>
+            <select size="5">
+                <option>Artificial Intelligence</option>
+                <option>Machine Learning</option>
+            </select>
+            <form>
+                <p>Would you be interested in participating in technology exhibit?</p>
+                <input type="radio" name="choice">
+                <p>Yes</p><br>
+                <input type="radio" name="choice">
+                <p>No</p>
+            </form>
+        </fieldset>
+        <form>
+            <input type="submit" value="Submit" style="background-color: limegreen; width:200px;height: 40px;">
+            <input type="reset" value="Reset" style="background-color: red;width:200px;height: 40px;">
+        </form>
+    </body>
+</html>

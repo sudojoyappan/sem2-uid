@@ -1,0 +1,21 @@
+table,th,td{
+    border:1px solid black;
+    border-collapse: collapse;
+}
+th,td{
+    color: blue;
+    padding: 5px;
+    text-align: center;
+}
+li{
+    color: rgb( 255,0,80);
+}
+h2{
+    font-size: 36px;
+}
+h1{
+    font-size: 50px;
+}
+*{
+    font-size: 24px;
+}

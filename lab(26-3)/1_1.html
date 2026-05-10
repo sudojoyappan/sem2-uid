@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <title>Form Validation</title>
+    </head>
+    <body>
+        <h2>1.Form Validation</h2>
+        <form onsubmit="return validateForm()">
+            Name: <input type="text" id="name"><br><br>
+            EMail: <input type="text" id="email"><br><br>
+            Password: <input type="password" id="password"><br><br>
+            DOB: <input type="date" id="dob" ><br><br>
+            Comments: <textarea id="comments" maxlength="50" ></textarea><br><br>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="error" style="color: red;"></p>
+        <hr>
+        <script>
+            function validateForm(){
+                let name=document.getElementById("name").value;
+                let email=document.getElementById("email").value;
+                let password=document.getElementById("password").value;
+                let dob=document.getElementById("dob").value;
+                let error="";
+                let emailPattern=/^[^ ]+ @[^ ]+\.[a-z]{2,3}$/;
+                let passwordPattern=/^(?=.*\d).{6,}$/;
+
+                let year=new Date(dob).getFullYear();
+                let currentYear=new Date().getFullYear();
+                
+                if(name==="")
+                error+="Name is required\n";
+
+                if(!email.match(emailPattern))
+                error+="Invalid email\n";
+
+                if(!password.match(passwordPattern))
+                error+="Password must contain number and min 6 chars\n";
+
+                if(year<1900||year>currentYear)
+                error+="Wrong year/year outside of range\n";
+
+                if(error!==""){
+                    document.getElementById("error").innerText=error;
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </body>
+</html>

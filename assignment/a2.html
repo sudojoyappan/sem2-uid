@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Annual Day 2026</title>
+    <style>
+        
+        body { 
+            background-color: #869ec2; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .main-card {
+            background: rgb(170, 134, 134);
+            padding: 30px; 
+            border: 5px solid #d4af37; 
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid rgb(34, 24, 24); padding: 12px; }
+        .photo-gallery img { width: 30%; margin: 5px; border-radius: 4px; }
+        .gallery-table {
+            border-collapse: separate;
+            border-spacing: 15px; /* Creates the "grid gap" effect */
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-table th {
+            padding-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .square-cell {
+            width: 250px;
+            height: 250px;
+            border: 2px solid #d4af37; /* Gold border from annual day theme */
+            border-radius: 8px;
+            padding: 0;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .square-cell img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover; /* Ensures image fills the square perfectly */
+            transition: transform 0.3s;
+        }
+
+        .square-cell img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <img src="amrita.png" alt="School Logo"> 
+    <h1>Annual Day Celebration 2026</h1>
+
+    <h3>Our Chief Guests</h3>
+    <ul style="list-style-position: inside; text-align: left; display: inline-block;">
+        <li>Dr. Aristhoth, Renowned Scientist</li>
+        <li>Ms. Sarah Jenkins, Educationalist</li>
+        <li>Mayor Robert Wilson</li>
+    </ul> 
+
+    <h3>Program Schedule</h3>
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>Venue</th>
+        </tr>
+        <tr>
+            <td>10:00 AM</td>
+            <td>Welcome Speech</td>
+            <td rowspan="2">Main Auditorium</td> 
+        </tr>
+        <tr>
+            <td>10:30 AM</td>
+            <td>Dance Performance</td>
+        </tr>
+        <tr>
+            <td colspan="2">Lunch Break</td> 
+        </tr>
+    </table>
+
+    <div class="photo-gallery">
+        <table class="gallery-table">
+        <thead>
+            <tr>
+                <th colspan="3">Event Gallery</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+1" alt="Inauguration">
+                </td>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+2" alt="Speech">
+                </td>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+3" alt="Dance">
+                </td>
+            </tr>
+            <tr>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+4" alt="Drama">
+                </td>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+5" alt="Awards">
+                </td>
+                <td class="square-cell">
+                    <img src="https://via.placeholder.com/250?text=Event+6" alt="Closing">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>  
+
+    <h3>Performance & Speeches</h3>
+    <video width="320" height="240" controls>
+        <source src="dance.mp4" type="video/mp4">
+    </video> 
+    <br>
+    <p>Welcome Speech Audio:</p>
+    <audio controls>
+        <source src="speech.mp3" type="audio/mpeg">
+    </audio> 
+</div>
+
+</body>
+</html>

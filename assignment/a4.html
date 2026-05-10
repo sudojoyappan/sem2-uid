@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <center><h1><b>FEEDBACK FORM</b></h1></center>
+
+    <style>
+        .card {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #a97575; 
+            border-radius: 15px; 
+            box-shadow: 2px 2px 10px #888;
+        }
+        input:focus, textarea:focus {
+            border: 2px solid rgb(240, 130, 5);
+            background-color: #fffde7;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(194, 148, 148);"> 
+    <div class="card">
+        <form>
+            <label>Student Name:</label><br>
+            <input type="text" name="sname"><br><br>
+
+            <label>Course Name:</label><br>
+            <select name="course"> <option>Java</option>
+                <option>Python</option>
+            </select><br><br>
+
+            <label>Faculty Rating:</label><br>
+            1 <input type="radio" name="rate" value="1">
+            2 <input type="radio" name="rate" value="2">
+            3 <input type="radio" name="rate" value="3">
+            4 <input type="radio" name="rate" value="4">
+            5 <input type="radio" name="rate" value="5"><br><br>
+
+            <label>Feedback Comments:</label><br>
+            <textarea rows="4" cols="30"></textarea><br><br> <label>Would you recommend this course?</label><br>
+            Yes <input type="radio" name="rec" value="yes">
+            No <input type="radio" name="rec" value="no"><br><br>
+
+            <input type="submit" value="Submit Feedback" style="background-color: #59aff6; color:white; border:none; padding:10px; border-radius:5px;">
+        </form>
+    </div>
+</body>
+</html>

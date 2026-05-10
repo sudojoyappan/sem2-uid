@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <style>
+            /* *{
+                text-align: center;
+            } */
+        </style>
+        <script>
+            function validate(){
+                var text="";
+                if(document.myform.Weight.value<55)
+                alert("Your Weight is less than 55.")
+                
+                if(document.myform.HoursOfSleep.value<8)
+                alert("Sleep is less than 8 hours (which is recommended).")
+                
+                var emailID=document.myform.Email.value;
+                atpos=emailID.indexOf("@");
+                dotpos=emailID.lastIndexOf(".");
+                if(atpos<1||((dotpos-atpos)<2))
+                alert("Please enter the correct email ID.")
+                
+                let Month = new Date(last).getMonth;
+                let currentMonth = new Date().getMonth();
+                let Date = new Date(last).getDate;
+                let currentDate = new Date().getDate;
+
+                var months = Month - currentMonth
+                if(months<0)
+                months=-months
+
+                var days = Date - currentDate
+                if(days<0)
+                days=-days
+                
+                days=days+(months*28)
+
+                if(document.myform.Gender.value===Male)
+                if(days<90)
+                alert("Must wait 90 days before donating again.")
+
+                if(document.myform.Gender.value==Female)
+                if(days<120)
+                alert("Must wait 120 days before donating again.")
+                
+            }
+        </script>
+    </head>
+    <body>
+        <fieldset>
+            <legend style="text-align: center;">Registration Form</legend>
+            <form onsubmit="validate()" name="myform">
+                <h3>Personal Information</h3>
+                Name:<input type="text" name="Name" required><br><br>
+                Age:<input type="number" name="Age" required><br><br>
+                Gender:&nbsp;<input type="radio" name="Gender" id="Male">Male&nbsp;<input type="radio" name="Gender" id="Female">Female&nbsp;<input type="radio" name="Gender">Other<br><br>
+                Blood Group:<input type="text" name="BloodGroup" required><br><br><br><br><br>
+
+                <h3>Health Information</h3>
+                Last Donation Date:<input type="date" name="name" required id="last"><br><br>
+                Weight:<input type="number" name="Weight" id="Weight" required><br><br>
+                Hours of Sleep:<input type="number" name="HoursOfSleep" id="HoursOfSleep" required><br><br>
+                Mobile Number:<input type="Number" name="Number" required min="1000000000" max="9999999999"><br><br>
+                Email ID:<input type="email" name="Email" required><br><br><br><br><br>
+
+                <h3>Medical Conditions</h3>
+                No Chronic Illness:<input type="checkbox" name="Chronic"><br><br>
+                No Medication Restricions:<input type="checkbox" name="medication"><br><br>
+                No Allergies to medicine:<input type="checkbox" name="allergy"><br><br><br>
+                
+                <input type="submit" value="Submit" name="Submit" style="color: white;background-color: green;border: 1px solid green;height: 50px;width: 100px;">
+                
+            </form>
+        </fieldset>
+    </body>
+</html>

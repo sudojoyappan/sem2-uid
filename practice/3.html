@@ -1,0 +1,41 @@
+<html>
+  <head>
+    <script>
+      function Myfunc(){
+        var age = window.prompt("Enter your age:",0);
+        var licence=window.prompt("Do you have a licence(Y/N)?","-");
+        document.getElementById("age").innerHTML=age;
+        document.getElementById("indo").innerHTML=licence;
+
+
+
+        if(age>=18){
+          if(licence){
+            document.getElementById("text").innerHTML="You are 18 and u have a licence";
+          }
+          else{
+            document.getElementById("text").innerHTML="You are 18 yet you dont have a licence";
+
+          }
+
+        }
+        else{
+          if(licence){
+            document.getElementById("text").innerHTML="You arent eighteen yet you have a licence! ILLEGAL!!!!";
+
+          }
+          else{
+            document.getElementById("text").innerHTML="You arennt eighteen neither do u have a licence";
+
+          }
+        }
+      }
+    </script>
+  </head>
+  <body onload="Myfunc()">
+    
+    <p id="age"></p>
+    <p id="indo"></p>
+    <p id="text"></p>
+  </body>
+</html>

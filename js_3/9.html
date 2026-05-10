@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            function validate(){
+                if(document.myform.Name.value=="")
+                alert("You have left name field blank")
+            }
+        </script>
+    </head>
+    <body>
+        <form name="myform" onsubmit="validate()">
+            <input type="text" name="Name">
+            <input type="submit" value="Submit">
+        </form>
+    </body>
+</html>

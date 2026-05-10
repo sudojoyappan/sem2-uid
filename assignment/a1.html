@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hopedu E-Learning</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+       
+        nav { background: #7b8997; color: white; padding: 15px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+       
+        .container { padding: 20px; max-width: 1000px; margin: auto; }
+        .section { margin-bottom: 40px; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #e4bebe;
+        }
+
+        
+        thead th {
+            background-color: #7ea7d0;
+            color: #495057;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        img { max-width: 200px; display: block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<nav align="right"><a href="#">Home</a> <a href="#">Courses</a> <a href="#">About</a> <a href="#">Contact</a></nav>
+    
+</nav>
+
+<div class="container">
+    <center><img src="hopeedu.png" alt="Hopedu Logo"></center>
+    
+
+    <div class="section">
+        <h2>Available Courses</h2>
+        <ol>
+            <li>Web Development Masterclass</li>
+            <li>Data Science Foundations</li>
+            <li>Digital Marketing Essentials</li>
+            <li>UI/UX Design Principles</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>Weekly Course Schedule</h2>
+        <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>8:30-9:30</th>
+                <th>9:30-10:30</th>
+                <th>10:30-11:30</th>
+                <th>11:30-12:30</th>
+                <th>12:30-2:00</th>
+                <th>2:00-3:00</th>
+                <th>3:00-4:00</th>
+                <th>4:00-5:00</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="day-column">MONDAY </td>
+                <td>--- </td>
+                <td class="sub1">SUB1 </td>
+                <td class="sub2">SUB2 </td>
+                <td class="sub3">SUB3 </td>
+                <td rowspan="6" class="lunch-cell">LUNCH </td>
+                <td class="sub4">SUB4 </td>
+                <td class="sub5">SUB5 </td>
+                <td class="special">counselling class </td>
+            </tr>
+            <tr>
+                <td class="day-column">TUESDAY </td>
+                <td class="sub1">SUB1 </td>
+                <td class="sub2">SUB2 </td>
+                <td class="sub3">SUB3 </td>
+                <td>--- </td>
+                <td class="sub4">SUB4 </td>
+                <td class="sub5">SUB5 </td>
+                <td class="special">library </td>
+            </tr>
+            <tr>
+                <td class="day-column">WEDNESDAY </td>
+                <td class="sub2">SUB1 </td>
+                <td class="sub4">SUB2 </td>
+                <td class="sub3">SWA </td>
+                <td>--- </td>
+                <td colspan="3" class="long-session">lab </td>
+            </tr>
+            <tr>
+                <td class="day-column">THURSDAY </td>
+                <td class="sub1">SUB1 </td>
+                <td class="sub3">SUB2 </td>
+                <td class="sub4">SUB3 </td>
+                <td>--- </td>
+                <td class="sub1">SUB4 </td>
+                <td class="sub3">SUB5 </td>
+                <td class="special">library </td>
+            </tr>
+            <tr>
+                <td class="day-column">FRIDAY </td>
+                <td class="sub4">SUB1 </td>
+                <td class="sub3">SUB2 </td>
+                <td class="sub1">SUB3 </td>
+                <td>--- </td>
+                <td class="sub2">SUB4 </td>
+                <td class="sub5">SUB5 </td>
+                <td class="special">library </td>
+            </tr>
+            <tr>
+                <td class="day-column">SATURDAY </td>
+                <td class="sub3">SUB1 </td>
+                <td colspan="3" class="long-session">seminar </td>
+                <td class="sub2">SUB4 </td>
+                <td class="sub5">SUB5 </td>
+                <td class="special">library </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+        <h2>Sample Materials</h2>
+        <p>Lecture Video:</p>
+        <video width="400" controls>
+            <source src="movie.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video> 
+
+        <p>Course Podcast:</p>
+        <audio controls>
+            <source src="lecture.mp3" type="audio/mpeg">
+        </audio> 
+    </div>
+</div>
+
+</body>
+</html>
